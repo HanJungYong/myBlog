@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ site_name }} — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">안녕하세요, 반갑습니다. 👋</h1>
+  <p class="hero-sub">개발과 일상을 기록하는 공간입니다.</p>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">최신 글</h2>
+    <a href="/blog/" class="see-all">전체 보기 →</a>
+  </div>
+  {% if posts %}
+  <div class="post-grid">
+    {% for post in posts %}
+    {% include "_post_card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">아직 작성된 글이 없습니다.</p>
+  {% endif %}
+</section>
+{% endblock %}

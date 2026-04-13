@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ month }} 아카이브 — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">{{ month }}</h1>
+  <a href="/blog/" class="back-link">← 전체 목록</a>
+</div>
+<div class="post-grid">
+  {% for post in posts %}
+  {% include "_post_card.html" %}
+  {% endfor %}
+</div>
+{% endblock %}

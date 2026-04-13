@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Blog — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Blog</h1>
+</div>
+
+<div class="blog-layout">
+  <div class="post-list">
+    {% if posts %}
+      {% set current_month = namespace(value='') %}
+      {% for post in posts %}
+        {% if post.month != current_month.value %}
+          {% if current_month.value != '' %}</div>{% endif %}
+          {% set current_month.value = post.month %}
+          <div class="month-group">
+          <h2 class="month-heading">
+            <a href="/blog/{{ post.month }}/">{{ post.month }}</a>
+          </h2>
+        {% endif %}
+        {% include "_post_card.html" %}
+      {% endfor %}
+      </div>
+    {% else %}
+    <p class="empty">아직 작성된 글이 없습니다.</p>
+    {% endif %}
+  </div>
+
+  <aside class="sidebar">
+    {% if all_months %}
+    <div class="sidebar-widget">
+      <h3 class="widget-title">월별 아카이브</h3>
+      <ul class="widget-list">
+        {% for m in all_months %}
+        <li><a href="/blog/{{ m }}/">{{ m }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if all_categories %}
+    <div class="sidebar-widget">
+      <h3 class="widget-title">카테고리</h3>
+      <ul class="widget-list">
+        {% for cat in all_categories %}
+        <li><a href="/categories/{{ cat | lower | replace(' ', '-') }}/">{{ cat }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if all_tags %}
+    <div class="sidebar-widget">
+      <h3 class="widget-title">태그</h3>
+      <div class="tag-cloud">
+        {% for tag in all_tags %}
+        <a href="/tags/{{ tag | lower | replace(' ', '-') }}/" class="tag">{{ tag }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일상 — My Blog</title>
+  <meta name="description" content="A personal blog" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/pygments.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="site-logo">My Blog</a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/about/" class="nav-link">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      
+<div class="page-header">
+  <h1 class="page-title">일상</h1>
+  <p class="page-sub">3개의 글</p>
+  <a href="/blog/" class="back-link">← 전체 목록</a>
+</div>
+<div class="post-grid">
+  
+  <article class="post-card">
+  <div class="post-card-meta">
+    <time class="post-date">2026. 04. 13</time>
+    <a href="/categories/일상/" class="category-badge">일상</a>
+  </div>
+  <h3 class="post-card-title">
+    <a href="/blog/2026-04/hello-world/">블로그를 시작합니다</a>
+  </h3>
+  
+  <p class="post-card-desc">첫 번째 포스트입니다. 이 블로그에 대해 소개합니다.</p>
+  
+  
+  <div class="tag-list">
+    
+    <a href="/tags/시작/" class="tag">시작</a>
+    
+    <a href="/tags/블로그/" class="tag">블로그</a>
+    
+    <a href="/tags/소개/" class="tag">소개</a>
+    
+  </div>
+  
+</article>
+  
+  <article class="post-card">
+  <div class="post-card-meta">
+    <time class="post-date">2026. 04. 13</time>
+    <a href="/categories/일상/" class="category-badge">일상</a>
+  </div>
+  <h3 class="post-card-title">
+    <a href="/blog/2026-04/diary-2026-04-13/">4월의 일기 — 봄비 내리는 월요일</a>
+  </h3>
+  
+  <p class="post-card-desc">봄비가 내리는 월요일, 오늘 하루를 기록합니다.</p>
+  
+  
+  <div class="tag-list">
+    
+    <a href="/tags/일기/" class="tag">일기</a>
+    
+    <a href="/tags/봄/" class="tag">봄</a>
+    
+    <a href="/tags/단상/" class="tag">단상</a>
+    
+  </div>
+  
+</article>
+  
+  <article class="post-card">
+  <div class="post-card-meta">
+    <time class="post-date">2025. 07. 16</time>
+    <a href="/categories/일상/" class="category-badge">일상</a>
+  </div>
+  <h3 class="post-card-title">
+    <a href="/blog/2025-07/summer-reflection/">여름의 한가운데서</a>
+  </h3>
+  
+  <p class="post-card-desc">무더운 여름 한가운데, 잠시 멈춰 서서 생각을 정리해 봅니다.</p>
+  
+  
+  <div class="tag-list">
+    
+    <a href="/tags/일상/" class="tag">일상</a>
+    
+    <a href="/tags/여름/" class="tag">여름</a>
+    
+    <a href="/tags/단상/" class="tag">단상</a>
+    
+  </div>
+  
+</article>
+  
+</div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 My Blog. Built with a custom Python SSG.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const icon = toggle.querySelector('.theme-icon');
+
+    const saved = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+    icon.textContent = saved === 'dark' ? '☀' : '☾';
+
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon.textContent = next === 'dark' ? '☀' : '☾';
+    });
+  </script>
+</body>
+</html>

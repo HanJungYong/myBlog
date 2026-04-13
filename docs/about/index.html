@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — My Blog</title>
+  <meta name="description" content="A personal blog" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/pygments.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="site-logo">My Blog</a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/about/" class="nav-link">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      
+<div class="page-header">
+  <h1 class="page-title">About</h1>
+</div>
+<div class="prose about-body">
+  <h2 id="_1">안녕하세요 👋</h2>
+<p>저는 개발과 글쓰기를 좋아하는 사람입니다.</p>
+<h2 id="_2">관심사</h2>
+<ul>
+<li><strong>백엔드 개발</strong> — Python, FastAPI</li>
+<li><strong>정적 사이트</strong> — 심플한 웹에 대한 애정</li>
+<li><strong>글쓰기</strong> — 배운 것을 정리하고 나누는 것</li>
+</ul>
+<h2 id="_3">연락처</h2>
+<ul>
+<li>GitHub: <a href="https://github.com">github.com/username</a></li>
+<li>Email: hello@example.com</li>
+</ul>
+</div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 My Blog. Built with a custom Python SSG.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const icon = toggle.querySelector('.theme-icon');
+
+    const saved = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+    icon.textContent = saved === 'dark' ? '☀' : '☾';
+
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon.textContent = next === 'dark' ? '☀' : '☾';
+    });
+  </script>
+</body>
+</html>

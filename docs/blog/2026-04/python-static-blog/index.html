@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python으로 정적 블로그 만들기 — My Blog</title>
+  <meta name="description" content="Jinja2와 python-markdown으로 나만의 정적 사이트 생성기를 만드는 방법을 알아봅니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/pygments.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="site-logo">My Blog</a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/about/" class="nav-link">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      
+<article class="post-full">
+  <header class="post-header">
+    <div class="post-header-meta">
+      <time class="post-date">2026년 04월 12일</time>
+      <a href="/categories/tech/" class="category-badge">Tech</a>
+    </div>
+    <h1 class="post-title">Python으로 정적 블로그 만들기</h1>
+    
+    <p class="post-description">Jinja2와 python-markdown으로 나만의 정적 사이트 생성기를 만드는 방법을 알아봅니다.</p>
+    
+    
+    <div class="tag-list">
+      
+      <a href="/tags/python/" class="tag">python</a>
+      
+      <a href="/tags/jinja2/" class="tag">jinja2</a>
+      
+      <a href="/tags/blog/" class="tag">blog</a>
+      
+      <a href="/tags/ssg/" class="tag">ssG</a>
+      
+    </div>
+    
+  </header>
+
+  <div class="post-body prose">
+    <h2 id="_1">왜 직접 만들었나?</h2>
+<p>Jekyll, Hugo 같은 훌륭한 SSG가 있지만, 직접 만들면서 웹의 기초를 다시 한번 공부하고 싶었습니다.</p>
+<h2 id="_2">핵심 로직</h2>
+<h3 id="1">1. 프론트매터 파싱</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse_frontmatter</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">if</span> <span class="n">raw</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">parts</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;---&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="k">return</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">parts</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="p">{},</span> <span class="n">raw</span>
+</code></pre></div>
+<h3 id="2-jinja2">2. Jinja2 렌더링</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">jinja2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Environment</span><span class="p">,</span> <span class="n">FileSystemLoader</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">(</span><span class="n">loader</span><span class="o">=</span><span class="n">FileSystemLoader</span><span class="p">(</span><span class="s2">&quot;templates&quot;</span><span class="p">))</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">tmpl</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="s2">&quot;post.html&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">html</span> <span class="o">=</span> <span class="n">tmpl</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">post</span><span class="o">=</span><span class="n">post_data</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="_3">결론</h2>
+<p>생각보다 어렵지 않습니다. 핵심만 구현하면 200줄 안에도 충분히 만들 수 있어요.</p>
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-nav">
+      
+      <a href="/blog/2025-07/summer-reflection/" class="post-nav-prev">
+        <span class="nav-label">← 이전 글</span>
+        <span class="nav-title">여름의 한가운데서</span>
+      </a>
+      
+      
+      <a href="/blog/2026-04/diary-2026-04-13/" class="post-nav-next">
+        <span class="nav-label">다음 글 →</span>
+        <span class="nav-title">4월의 일기 — 봄비 내리는 월요일</span>
+      </a>
+      
+    </div>
+  </footer>
+</article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 My Blog. Built with a custom Python SSG.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const icon = toggle.querySelector('.theme-icon');
+
+    const saved = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+    icon.textContent = saved === 'dark' ? '☀' : '☾';
+
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon.textContent = next === 'dark' ? '☀' : '☾';
+    });
+  </script>
+</body>
+</html>

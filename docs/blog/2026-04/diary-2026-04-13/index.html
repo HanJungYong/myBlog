@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4월의 일기 — 봄비 내리는 월요일 — My Blog</title>
+  <meta name="description" content="봄비가 내리는 월요일, 오늘 하루를 기록합니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/pygments.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="site-logo">My Blog</a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/about/" class="nav-link">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      
+<article class="post-full">
+  <header class="post-header">
+    <div class="post-header-meta">
+      <time class="post-date">2026년 04월 13일</time>
+      <a href="/categories/일상/" class="category-badge">일상</a>
+    </div>
+    <h1 class="post-title">4월의 일기 — 봄비 내리는 월요일</h1>
+    
+    <p class="post-description">봄비가 내리는 월요일, 오늘 하루를 기록합니다.</p>
+    
+    
+    <div class="tag-list">
+      
+      <a href="/tags/일기/" class="tag">일기</a>
+      
+      <a href="/tags/봄/" class="tag">봄</a>
+      
+      <a href="/tags/단상/" class="tag">단상</a>
+      
+    </div>
+    
+  </header>
+
+  <div class="post-body prose">
+    <h2 id="_1">오늘의 단상</h2>
+<p>아침에 눈을 떴을 때 빗소리가 들렸다. 4월 중순의 비는 차갑지도 않고 뜨겁지도 않아서 좋다. 창문을 살짝 열어두니 젖은 땅 냄새가 방 안으로 스며들었다.</p>
+<p>커피를 내리면서 생각했다. 이 봄이 끝나기 전에 해두고 싶은 것들이 아직 몇 가지 남아 있다는 걸.</p>
+<h2 id="_2">오늘 한 일</h2>
+<p>오전에는 블로그 작업을 했다. Python으로 직접 만든 정적 사이트 생성기가 생각보다 잘 돌아가고 있어서 뿌듯하다. 코드 한 줄 한 줄이 쌓여서 이렇게 하나의 블로그가 된다는 게 여전히 신기하다.</p>
+<p>점심은 간단하게 먹었다. 냉장고에 남아 있던 재료로 볶음밥을 만들었는데, 생각보다 맛있었다. 작은 성공이지만 하루를 기분 좋게 만들기엔 충분했다.</p>
+<p>오후에는 오랫동안 미뤄두었던 책을 펼쳤다. 첫 페이지를 읽는 순간 왜 이걸 미뤄뒀을까 싶었다. 역시 시작이 반이다.</p>
+<h2 id="_3">오늘의 문장</h2>
+<blockquote>
+<p>"비가 내리는 날은 세상이 잠시 느려지는 날이다."</p>
+</blockquote>
+<p>오늘처럼 비 오는 날, 일부러 속도를 늦춰보는 것도 괜찮겠다 싶었다.</p>
+<h2 id="_4">내일 할 일</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> 블로그 포스트 초안 하나 더 작성하기</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 밀린 이메일 답장 보내기</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 저녁에 산책 한 바퀴</li>
+</ul>
+<hr />
+<p>오늘도 무사히 하루가 지나간다. 별일 없는 하루가 사실 가장 감사한 하루다.</p>
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-nav">
+      
+      <a href="/blog/2026-04/python-static-blog/" class="post-nav-prev">
+        <span class="nav-label">← 이전 글</span>
+        <span class="nav-title">Python으로 정적 블로그 만들기</span>
+      </a>
+      
+      
+      <a href="/blog/2026-04/hello-world/" class="post-nav-next">
+        <span class="nav-label">다음 글 →</span>
+        <span class="nav-title">블로그를 시작합니다</span>
+      </a>
+      
+    </div>
+  </footer>
+</article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 My Blog. Built with a custom Python SSG.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const icon = toggle.querySelector('.theme-icon');
+
+    const saved = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+    icon.textContent = saved === 'dark' ? '☀' : '☾';
+
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon.textContent = next === 'dark' ? '☀' : '☾';
+    });
+  </script>
+</body>
+</html>
