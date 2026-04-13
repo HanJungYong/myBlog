@@ -7,17 +7,17 @@
   <meta name="description" content="{% block meta_description %}A personal blog{% endblock %}" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/static/style.css" />
-  <link rel="stylesheet" href="/static/pygments.css" />
+  <link rel="stylesheet" href="{{ base_url }}/static/style.css" />
+  <link rel="stylesheet" href="{{ base_url }}/static/pygments.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="site-logo">{{ site_name }}</a>
+      <a href="{{ base_url }}/" class="site-logo">{{ site_name }}</a>
       <nav class="site-nav">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/blog/" class="nav-link">Blog</a>
-        <a href="/about/" class="nav-link">About</a>
+        <a href="{{ base_url }}/" class="nav-link">Home</a>
+        <a href="{{ base_url }}/blog/" class="nav-link">Blog</a>
+        <a href="{{ base_url }}/about/" class="nav-link">About</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
         <span class="theme-icon">☀</span>

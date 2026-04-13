@@ -26,6 +26,11 @@ TEMPLATES_DIR = ROOT / "templates"
 STATIC_DIR = ROOT / "static"
 OUTPUT_DIR = ROOT / "docs"
 
+# ── Site config ───────────────────────────────────────────────────────────────
+# Set to "" for root domain (e.g. username.github.io)
+# Set to "/reponame" for project pages (e.g. username.github.io/reponame)
+BASE_URL = "/myBlog"
+
 # ── Markdown engine ────────────────────────────────────────────────────────────
 MD_EXTENSIONS = [
     "meta",
@@ -100,7 +105,7 @@ def parse_post(path: Path) -> dict | None:
         "tags": tags,
         "description": front_matter.get("description", ""),
         "content": html,
-        "url": f"/blog/{month}/{slug}/",
+        "url": f"/blog/{month}/{slug}/",  # path only; prepend base_url in templates
     }
 
 
@@ -169,6 +174,7 @@ def build():
     # ── Shared context ──
     ctx_base = {
         "site_name": "My Blog",
+        "base_url": BASE_URL,
         "all_tags": sorted(tags_index.keys()),
         "all_categories": sorted(cats_index.keys()),
         "all_months": sorted(months_index.keys(), reverse=True),

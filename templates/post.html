@@ -7,7 +7,7 @@
   <header class="post-header">
     <div class="post-header-meta">
       <time class="post-date">{{ post.date.strftime('%Y년 %m월 %d일') }}</time>
-      <a href="/categories/{{ post.category | lower | replace(' ', '-') }}/" class="category-badge">{{ post.category }}</a>
+      <a href="{{ base_url }}/categories/{{ post.category | lower | replace(' ', '-') }}/" class="category-badge">{{ post.category }}</a>
     </div>
     <h1 class="post-title">{{ post.title }}</h1>
     {% if post.description %}
@@ -16,7 +16,7 @@
     {% if post.tags %}
     <div class="tag-list">
       {% for tag in post.tags %}
-      <a href="/tags/{{ tag | lower | replace(' ', '-') }}/" class="tag">{{ tag }}</a>
+      <a href="{{ base_url }}/tags/{{ tag | lower | replace(' ', '-') }}/" class="tag">{{ tag }}</a>
       {% endfor %}
     </div>
     {% endif %}
@@ -29,13 +29,13 @@
   <footer class="post-footer">
     <div class="post-nav">
       {% if prev_post %}
-      <a href="{{ prev_post.url }}" class="post-nav-prev">
+      <a href="{{ base_url }}{{ prev_post.url }}" class="post-nav-prev">
         <span class="nav-label">← 이전 글</span>
         <span class="nav-title">{{ prev_post.title }}</span>
       </a>
       {% else %}<div></div>{% endif %}
       {% if next_post %}
-      <a href="{{ next_post.url }}" class="post-nav-next">
+      <a href="{{ base_url }}{{ next_post.url }}" class="post-nav-next">
         <span class="nav-label">다음 글 →</span>
         <span class="nav-title">{{ next_post.title }}</span>
       </a>
